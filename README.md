@@ -1,263 +1,1033 @@
 <div align="center">
 
-# OpenCluely
+# OmniLens-AI
 
-**The invisible AI interview copilot.**
+### Real-Time Multimodal Intelligence & AI Desktop Assistant
 
-Real-time AI help on a stealth overlay that screen sharing cannot see. Ask by voice or screenshot, and get clear answers that stream in as you need them.
+**See. Listen. Understand. Respond.**
+
+A local-first AI desktop assistant combining visual intelligence,
+real-time speech recognition, contextual reasoning, and multimodal
+large language models in a unified desktop workspace.
 
 <p>
-  <a href="https://github.com/TechyCSR/OpenCluely/releases/latest"><img src="https://img.shields.io/github/v/release/TechyCSR/OpenCluely?style=for-the-badge&label=Latest&color=111111&labelColor=000000" alt="Latest release" /></a>
-  <a href="https://github.com/TechyCSR/OpenCluely/releases"><img src="https://img.shields.io/github/downloads/TechyCSR/OpenCluely/total?style=for-the-badge&color=111111&labelColor=000000" alt="Downloads" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-111111?style=for-the-badge&labelColor=000000" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux-111111?style=for-the-badge&labelColor=000000" alt="Platforms" />
+  <img src="https://img.shields.io/badge/AI-Multimodal-8B5CF6?style=for-the-badge" alt="Multimodal AI" />
+  <img src="https://img.shields.io/badge/Ollama-Local%20AI-000000?style=for-the-badge" alt="Ollama" />
+  <img src="https://img.shields.io/badge/Electron-Desktop-47848F?style=for-the-badge&logo=electron" alt="Electron" />
+  <img src="https://img.shields.io/badge/Whisper-Speech%20Recognition-412991?style=for-the-badge" alt="Whisper" />
+  <img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License" />
 </p>
 
-<a href="https://opencluely.techycsr.dev"><b>Website</b></a> &nbsp;|&nbsp;
-<a href="#download">Download</a> &nbsp;|&nbsp;
-<a href="#quick-start">Quick start</a> &nbsp;|&nbsp;
-<a href="#how-it-works">How it works</a>
+<p>
+  <img src="https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Linux-111827?style=for-the-badge" alt="Platforms" />
+  <img src="https://img.shields.io/github/stars/sreytouch/OmniLens-AI?style=for-the-badge&color=F59E0B" alt="GitHub Stars" />
+  <img src="https://img.shields.io/github/last-commit/sreytouch/OmniLens-AI?style=for-the-badge&color=06B6D4" alt="Last Commit" />
+</p>
+
+<a href="#overview">Overview</a> &nbsp;|&nbsp;
+<a href="#core-features">Features</a> &nbsp;|&nbsp;
+<a href="#architecture">Architecture</a> &nbsp;|&nbsp;
+<a href="#quick-start">Quick Start</a> &nbsp;|&nbsp;
+<a href="#configuration">Configuration</a>
 
 </div>
 
-## Demo
+---
 
-https://github.com/user-attachments/assets/896a7140-1e85-405d-bfbe-e05c9f3a816b
+## Overview
 
-## What it is
+OmniLens-AI is a multimodal AI desktop assistant designed to
+combine visual understanding, speech recognition, and contextual
+reasoning in a single desktop application.
 
-OpenCluely is a desktop app for technical interviews and practice. It places a small overlay on your screen that recording and conferencing tools do not capture. You can speak a question or take a screenshot, and the AI answers in real time. The answer streams into a floating window and an optional chat panel, with clean code blocks and syntax highlighting.
+The platform brings together local and cloud-based large language
+models, allowing users to interact with AI through screenshots,
+images, voice, and text.
 
-It is free and open source. Processing stays on your machine, and the only thing that leaves your device is the request you send to the AI provider.
+Its local-first architecture supports on-device inference through
+Ollama and local speech recognition through Whisper, reducing
+external API dependencies while providing flexibility across
+different AI providers.
 
-## Highlights
+OmniLens-AI is designed for software development, technical
+learning, research, productivity, accessibility, and AI-assisted
+desktop workflows.
 
-- **Invisible overlay.** Windows stay out of Zoom, Google Meet, Microsoft Teams, Discord, and OBS captures. You see the answer, the call does not.
-- **Hidden during screen share.** When a share starts, the app can hide every window on its own.
-- **Flexible local voice.** Choose manual start/stop capture or automatic voice-activity detection without fixed-timer sentence cuts.
-- **Configurable streamed answers.** Route voice replies to chat, the floating overlay, or both.
-- **Direct image analysis.** Screenshots go straight to Gemini for visual reasoning, with no slow OCR step in between.
-- **Session memory.** The whole conversation is remembered, so follow-ups, edge cases, and optimizations keep their context.
-- **Language aware.** Tailored answers for C++, C, Python, Java, and JavaScript.
-- **Stealthy by design.** Runs under ordinary system names, ships with no telemetry, and keeps your session local.
-- **Cross platform.** Pre-built installers for Windows and Linux (.deb and AppImage). macOS runs from source in one command.
+---
 
-## Download
+## Core Features
 
-Pre-built installers are published with every release. These links always point at the newest version.
+### Multimodal AI Intelligence
 
-| Platform | File | Notes |
-|---|---|---|
-| Windows | [Setup .exe](https://github.com/TechyCSR/OpenCluely/releases/latest) | NSIS installer. Adds a Start Menu shortcut. |
-| Linux (Debian or Ubuntu) | [.deb](https://github.com/TechyCSR/OpenCluely/releases/latest) | Pulls system deps automatically (Python, ffmpeg, GTK). |
-| Linux (universal) | [.AppImage](https://github.com/TechyCSR/OpenCluely/releases/latest) | No install. Run `chmod +x` then launch. |
+- Screenshot and image analysis
+- Visual context understanding
+- Text extraction and interpretation
+- Technical content and code analysis
+- Image-based AI conversations
+- Context-aware question answering
 
-> **macOS:** there is no pre-built download. The app is unsigned and un-notarized, so macOS Gatekeeper blocks it as "damaged and can't be opened." Run OpenCluely from source instead — see [Quick start](#quick-start). It is a one-line `./setup.sh` once Node.js is installed.
+### Local AI Inference
 
-Every build is produced automatically on GitHub Actions and ships with SHA-256 checksums. Each release also lists the full set of commits it includes.
+- Ollama integration
+- Qwen3.5 multimodal model support
+- On-device LLM execution
+- Configurable model selection
+- Offline inference after model installation
+- Reduced external API dependencies
 
-The website at [opencluely.techycsr.dev](https://opencluely.techycsr.dev) detects your operating system and offers the right installer directly.
+### Real-Time Speech Recognition
 
-## Quick start
+- Local transcription powered by OpenAI Whisper
+- Automatic voice activity detection (VAD)
+- Manual recording controls
+- Configurable transcription language
+- Persistent local Whisper worker
+- Optional Azure Speech integration
 
-If you would rather build from source, three steps are all it takes.
+### Multi-Provider LLM Architecture
 
-1. Clone the repository.
+- Ollama for local inference
+- OpenAI API integration
+- Google Gemini API integration
+- Configurable provider selection
+- Adjustable request timeouts
+- Configurable retry and streaming behavior
+- Provider-specific model configuration
 
-   ```bash
-   git clone https://github.com/TechyCSR/OpenCluely.git
-   cd OpenCluely
-   ```
+### Contextual AI Assistance
 
-2. Run the setup script.
+- Session-based conversation memory
+- Context-aware follow-up questions
+- Interactive AI chat
+- Markdown rendering
+- Syntax-highlighted code blocks
+- Programming language preferences
+- Technical learning and coding assistance
 
-   ```bash
-   ./setup.sh
-   ```
+### Desktop Experience
 
-   The script installs Node dependencies, creates your `.env` from the example, sets up a local Whisper virtual environment, points the config at it, and launches the app.
+- Electron-powered desktop application
+- Floating AI workspace
+- Global keyboard shortcuts
+- Multi-monitor support
+- Screenshot capture
+- Configurable window positioning
+- Interactive settings panel
+- Cross-platform desktop architecture
 
-3. Add your Gemini key.
+### Privacy-First Architecture
 
-   On first launch the Settings window opens automatically. Get a free key from [Google AI Studio](https://aistudio.google.com/) and paste it in, or edit `.env` directly. Both work, and changes are picked up without a restart.
+- Local speech processing
+- Optional local LLM inference
+- Local session management
+- Configurable AI providers
+- Environment-based credential management
+- Reduced reliance on external cloud services
 
-### Platform notes
+---
 
-- On Windows, use Git Bash (included with Git for Windows) or WSL to run `setup.sh`.
-- On macOS and Linux, your normal terminal works.
-- **macOS users must build from source** (steps above) — there is no pre-built `.dmg`. Because the app is unsigned, a downloaded build would be blocked by Gatekeeper as "damaged"; running from source avoids that entirely.
-- No manual `npm` commands are needed. The script handles everything.
+## Technology Stack
 
-### Setup script options
+| Category | Technologies |
+|---|---|
+| Desktop Framework | Electron |
+| Runtime | Node.js |
+| Programming Languages | JavaScript, Python |
+| Frontend | HTML5, CSS3, JavaScript |
+| Local AI Inference | Ollama |
+| Multimodal Model | Qwen3.5:4b |
+| Cloud AI Providers | OpenAI, Google Gemini |
+| Speech Recognition | OpenAI Whisper |
+| Cloud Speech | Azure Speech |
+| Audio Processing | PCM WAV, FFmpeg, SoX, VAD |
+| Desktop Communication | Electron IPC |
+| Configuration | Environment Variables, dotenv |
+| Testing | Node.js, Automated Provider Tests |
+| Version Control | Git, GitHub |
+| Build & Distribution | Electron Builder |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[User Input] --> B[Screenshot and Image Capture]
+    A --> C[Voice Input]
+    A --> D[Text Input]
+
+    B --> E[Visual Input Processing]
+    C --> F[Speech Recognition]
+    F --> G[Local Whisper or Azure Speech]
+
+    E --> H[AI Request Orchestration]
+    G --> H
+    D --> H
+
+    H --> I[LLM Provider Selection]
+
+    I --> J[Ollama Local AI]
+    I --> K[OpenAI API]
+    I --> L[Google Gemini API]
+
+    J --> M[Response Processing]
+    K --> M
+    L --> M
+
+    M --> N[Conversation Context]
+    M --> O[Markdown and Code Rendering]
+
+    N --> P[Desktop AI Workspace]
+    O --> P
+```
+
+### Architecture Layers
+
+| Layer | Responsibility |
+|---|---|
+| Presentation | Desktop windows, chat interface, settings |
+| Input Processing | Screenshots, images, voice, text |
+| Speech Processing | Audio capture and transcription |
+| AI Orchestration | Request construction and provider routing |
+| Inference | Local and cloud-based language models |
+| Context Management | Session history and conversational context |
+| Response Processing | Markdown, code, and response rendering |
+| Configuration | Provider settings and environment variables |
+
+---
+
+## How It Works
+
+1. **Capture**
+
+   Users provide input through screenshots, images, text,
+   or voice recordings.
+
+2. **Process**
+
+   Visual inputs are prepared for multimodal analysis.
+   Voice input is converted into text using Whisper or
+   Azure Speech.
+
+3. **Route**
+
+   The application selects the configured LLM provider
+   and constructs the corresponding AI request.
+
+4. **Reason**
+
+   The selected model processes available visual and
+   conversational context.
+
+5. **Respond**
+
+   AI-generated responses are rendered in the desktop
+   workspace with Markdown and syntax highlighting.
+
+6. **Maintain Context**
+
+   Session history supports follow-up questions and
+   continued conversations.
+
+---
+
+## AI Provider Support
+
+| Provider | Model Example | Deployment | Image Support |
+|---|---|---|---|
+| Ollama | Qwen3.5:4b | Local | Model-dependent |
+| Ollama | Qwen2.5-Coder:7b | Local | Text only |
+| OpenAI | GPT-4.1 Mini | Cloud | Yes |
+| Google Gemini | Gemini 2.5 Flash | Cloud | Yes |
+
+Provider availability and supported capabilities depend on
+the installed model, API configuration, and application adapter.
+
+Local Ollama screenshot integration is currently being
+validated.
+
+---
+
+## Prerequisites
+
+Install the following dependencies before running the application.
+
+- Node.js 18 or newer
+- npm
+- Git
+- Python 3
+- Ollama for local AI inference
+- FFmpeg and SoX for optional audio-processing workflows
+
+### Install Dependencies on macOS
 
 ```bash
-./setup.sh --build                # Build a distributable for your OS
-./setup.sh --ci                   # Use npm ci instead of npm install
-./setup.sh --no-run               # Set up only, do not launch
-./setup.sh --install-system-deps  # Install sox for the microphone (optional)
-./setup.sh --skip-whisper         # Skip the local Whisper bootstrap
+brew install node python git ollama ffmpeg sox
 ```
+
+### Verify Installation
+
+```bash
+node --version
+npm --version
+python3 --version
+git --version
+ollama --version
+```
+
+---
+
+## Quick Start
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/sreytouch/OmniLens-AI.git
+
+cd OmniLens-AI
+```
+
+### 2. Run the Setup Script
+
+```bash
+chmod +x setup.sh
+
+./setup.sh
+```
+
+The setup script is designed to:
+
+- Install Node.js dependencies
+- Create the environment configuration
+- Configure the local Whisper environment
+- Install speech recognition dependencies
+- Prepare local model directories
+- Launch the desktop application
+
+### 3. Prepare Ollama
+
+Start the Ollama service if it is not already running.
+
+```bash
+ollama serve
+```
+
+In a separate terminal, install the local multimodal model
+if it is not already available.
+
+```bash
+ollama pull qwen3.5:4b
+```
+
+Verify the installed model.
+
+```bash
+ollama list
+
+ollama show qwen3.5:4b
+```
+
+Confirm that `vision` appears under model capabilities.
+
+### 4. Configure Environment Variables
+
+Create your local environment file.
+
+```bash
+cp .env.example .env
+```
+
+Update the configuration using the example in the
+[Configuration](#configuration) section.
+
+### 5. Launch the Application
+
+```bash
+npm start
+```
+
+> Verify that the startup script respects the configured
+> AI provider. The upstream application may explicitly
+> select Gemini during startup.
+
+---
 
 ## Configuration
 
-The setup script writes sensible defaults. The only required value is a Gemini API key.
+OmniLens-AI uses environment variables to configure AI providers,
+local inference, speech recognition, and performance settings.
 
-```bash
-# Required
-AI_PROVIDER=gemini
-GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.1-flash-lite
+### Recommended Local AI Configuration
 
-# Reliability defaults
+```env
+# ==========================================
+# AI Provider Configuration
+# ==========================================
+AI_PROVIDER=ollama
+LLM_PROVIDER=ollama
+
+# ==========================================
+# Ollama Configuration
+# ==========================================
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3.5:4b
+
+# ==========================================
+# OpenAI Configuration (Disabled)
+# ==========================================
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4.1-mini
+
+# ==========================================
+# Google Gemini Configuration (Disabled)
+# ==========================================
+GEMINI_ENABLED=false
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash
+
+# ==========================================
+# Performance Configuration
+# ==========================================
 LLM_STREAMING_ENABLED=false
-LLM_MAX_RETRIES=0
-LLM_TIMEOUT_MS=20000
+LLM_MAX_RETRIES=1
+LLM_TIMEOUT_MS=120000
 
-# Optional speech provider. Pick one.
+# ==========================================
+# Speech Recognition
+# ==========================================
 SPEECH_PROVIDER=whisper
 
-# Azure option
-AZURE_SPEECH_KEY=your_azure_speech_key
-AZURE_SPEECH_REGION=your_region
+# ==========================================
+# Azure Speech Configuration (Disabled)
+# ==========================================
+AZURE_SPEECH_KEY=
+AZURE_SPEECH_REGION=
 
-# Local Whisper option
-WHISPER_COMMAND=whisper
-WHISPER_MODEL_DIR=.whisper-models
-WHISPER_MODEL=small
-WHISPER_LANGUAGE=auto
+# ==========================================
+# Local Whisper Configuration
+# ==========================================
+WHISPER_COMMAND=.venv-whisper/bin/whisper
+WHISPER_MODEL=base
+WHISPER_LANGUAGE=en
+WHISPER_SEGMENT_MS=4000
 WHISPER_DEVICE=auto
 WHISPER_PYTHON=
 WHISPER_CAPTURE_MODE=vad
 WHISPER_RESPONSE_TARGET=both
 WHISPER_MANUAL_MAX_MS=90000
 WHISPER_GPU_IDLE_MS=60000
+WHISPER_MODEL_DIR=.whisper-models
 ```
 
-Speech is optional. If no provider is configured, the microphone button hides itself across the app.
+### Ollama Configuration
 
-## Optional voice setup
+```env
+AI_PROVIDER=ollama
+LLM_PROVIDER=ollama
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+OLLAMA_MODEL=qwen3.5:4b
+```
 
-You can use local Whisper for offline transcription or Azure Speech for a cloud option.
+Ollama does not require a cloud API key for local model execution.
 
-For local Whisper, `./setup.sh` handles the full setup. It creates `.venv-whisper`, installs `openai-whisper`, points `.env` at the virtual environment, creates `.whisper-models`, and runs a quick speech test. The app reads its own PCM WAV recordings directly; ffmpeg is only needed when transcribing other audio formats through the CLI fallback.
+### OpenAI Configuration
 
-For Azure Speech, create a Speech resource in the [Azure Portal](https://portal.azure.com/), then add the key and region to `.env` with `SPEECH_PROVIDER=azure`.
+```env
+AI_PROVIDER=openai
+LLM_PROVIDER=openai
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4.1-mini
+```
 
-## How it works
+Obtain an API key from:
 
-1. **Ask.** Use automatic pause detection, choose manual start/stop capture in Settings, or use the screenshot shortcut.
-2. **Reason.** Gemini reads text or images through one fixed, non-streaming request. Model discovery, automatic retries, and model fallback are disabled.
-3. **Answer.** The completed response is rendered in the visible practice workspace, chat, overlay, or both according to Settings. Local Whisper remains responsible for speech-to-text.
+https://platform.openai.com/api-keys
 
-### Gemini provider behavior
+### Google Gemini Configuration
 
-- `npm start` explicitly selects Gemini without rewriting `.env`.
-- The default model is `gemini-3.1-flash-lite`; override it with `GEMINI_MODEL`.
-- Credentials stay in the Electron main process and are never returned to renderer windows or written to logs.
-- Screenshot analysis and manual uploads send validated PNG/JPEG bytes using the `@google/genai` 2.9 multimodal request format.
-- Requests have a 20-second abortable timeout, no SDK retries, no streaming, no model discovery, and no automatic model fallback.
-- OpenAI is optional and is never initialized or called while Gemini is selected. Ollama remains an optional local alternative.
+```env
+AI_PROVIDER=gemini
+LLM_PROVIDER=gemini
+GEMINI_ENABLED=true
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+```
 
-Run the automated and real-provider checks with:
+Obtain an API key from:
+
+https://aistudio.google.com/
+
+---
+
+## Local Model Configuration
+
+### Qwen3.5:4b
+
+Recommended starting model for local multimodal inference.
+
+```bash
+ollama pull qwen3.5:4b
+
+ollama run qwen3.5:4b
+```
+
+Model capabilities:
+
+- Text generation
+- Visual understanding
+- Multimodal reasoning
+- Configurable thinking mode
+- Tool-calling capability
+
+Model capability does not automatically guarantee that every
+application integration supports the same functionality.
+
+### Qwen2.5-Coder:7b
+
+Optional model for text-based software engineering assistance.
+
+```bash
+ollama pull qwen2.5-coder:7b
+
+ollama run qwen2.5-coder:7b
+```
+
+Recommended workloads:
+
+- Code generation
+- Code explanation
+- Algorithm analysis
+- Debugging
+- Refactoring
+- Technical documentation
+
+This model is not intended for direct image analysis.
+
+---
+
+## Speech Recognition
+
+OmniLens-AI supports local Whisper transcription and optional
+Azure Speech integration.
+
+### Local Whisper
+
+Whisper enables speech-to-text processing without requiring
+a cloud transcription service.
+
+```env
+SPEECH_PROVIDER=whisper
+WHISPER_MODEL=base
+WHISPER_LANGUAGE=en
+WHISPER_CAPTURE_MODE=vad
+WHISPER_RESPONSE_TARGET=both
+```
+
+Available Whisper model sizes include:
+
+| Model | Resource Usage | Typical Use |
+|---|---|---|
+| tiny | Very low | Fast transcription |
+| base | Low | General desktop usage |
+| small | Moderate | Improved recognition |
+| medium | High | Higher accuracy |
+| large | Very high | Accuracy-focused workloads |
+
+### Azure Speech
+
+For optional cloud-based transcription:
+
+```env
+SPEECH_PROVIDER=azure
+AZURE_SPEECH_KEY=your_azure_speech_key
+AZURE_SPEECH_REGION=your_azure_region
+```
+
+---
+
+## Keyboard Shortcuts
+
+| Action | Shortcut |
+|---|---|
+| Screenshot Capture | `Cmd/Ctrl + Shift + S` |
+| Toggle Speech Recognition | `Alt + R` |
+| Toggle Window Visibility | `Cmd/Ctrl + Shift + V` |
+| Toggle Window Interaction | `Cmd/Ctrl + Shift + I` |
+| Alternative Interaction Toggle | `Alt + A` |
+| Open AI Chat | `Cmd/Ctrl + Shift + C` |
+| Open Settings | `Cmd/Ctrl + ,` |
+
+---
+
+## Development
+
+Install application dependencies.
+
+```bash
+npm install
+```
+
+Start the application.
+
+```bash
+npm start
+```
+
+Run development mode.
+
+```bash
+npm run dev
+```
+
+Run automated tests.
 
 ```bash
 npm test
+```
+
+Run Gemini integration tests where supported.
+
+```bash
 npm run test-gemini-node
+
 npm run test-gemini-electron
 ```
 
-The real-provider checks report API status without printing `GEMINI_API_KEY`.
+Real-provider tests require valid provider credentials.
 
-## Keyboard shortcuts
+### Setup Script Options
 
-| Action | Shortcut | Description |
+```bash
+./setup.sh --build
+
+./setup.sh --ci
+
+./setup.sh --no-run
+
+./setup.sh --install-system-deps
+
+./setup.sh --skip-whisper
+```
+
+---
+
+## Platform Support
+
+| Platform | Support | Notes |
 |---|---|---|
-| Screenshot capture | `Cmd/Ctrl + Shift + S` | Capture the screen and analyze it with Gemini |
-| Toggle speech | `Alt + R` | Start or stop voice recognition, if configured |
-| Toggle visibility | `Cmd/Ctrl + Shift + V` | Show or hide all windows |
-| Toggle interaction | `Cmd/Ctrl + Shift + I` or `Alt + A` | Enable or disable click through |
-| Open chat | `Cmd/Ctrl + Shift + C` | Open the interactive chat window |
-| Settings | `Cmd/Ctrl + ,` | Open the settings panel |
+| macOS | Source-based development | Requires screen and microphone permissions |
+| Windows | Electron-compatible | Use Git Bash or WSL for setup |
+| Linux | Electron-compatible | May require additional system dependencies |
 
-## Project status
+Pre-built installers for OmniLens-AI will be available through
+GitHub Releases when published.
 
-OpenCluely is under active development. The core is stable and improvements ship regularly.
+https://github.com/sreytouch/OmniLens-AI/releases
 
-### Done
+---
 
-- Stealth overlay with a draggable command bar and a click through toggle
-- Hidden during screen share, with automatic hiding when a share begins
-- Screenshot capture with direct Gemini analysis, no OCR step
-- Configurable manual or VAD-driven voice capture
-- Persistent local Whisper worker with optional CUDA acceleration and idle GPU release
-- Configurable chat/overlay routing for streamed voice answers
-- Whisper hallucination filter that drops phantom phrases on silence
-- AI response window with markdown and syntax highlighting
-- Global shortcuts for capture, visibility, interaction, chat, and settings
-- Session memory and a full chat UI
-- Language picker and a DSA skill prompt
-- Optional Azure Speech and local Whisper, with an auto hiding mic button
-- Multi-monitor and area capture support
-- Window binding and positioning
-- Settings management with disguise and stealth modes
+## Use Cases
 
-### Planned
+### Software Engineering
 
-- Additional optional model backends alongside Gemini
-- Auto typing of code snippets into editors and IDEs
-- Export of conversation history to markdown or PDF
-- Deeper stealth, including process name randomization
+- Code explanation
+- Debugging assistance
+- Technical documentation
+- Algorithm exploration
+- Architecture discussions
+- Development workflow assistance
+
+### Applied AI Engineering
+
+- Local LLM experimentation
+- Multimodal model integration
+- AI provider evaluation
+- Visual reasoning experiments
+- Inference performance analysis
+- Prompt engineering
+
+### Productivity
+
+- Context-aware desktop assistance
+- Voice-based AI interactions
+- Screenshot-based question answering
+- Information extraction
+- Research assistance
+
+### Education and Accessibility
+
+- Programming practice
+- Technical concept explanation
+- Speech-to-text interactions
+- Visual content interpretation
+- Interactive learning workflows
+
+---
+
+## Performance Considerations
+
+OmniLens-AI supports configurable inference and transcription
+settings to accommodate different hardware environments.
+
+### Local Inference
+
+- Select models according to available system memory.
+- Use smaller models when response latency is important.
+- Keep Ollama running to avoid unnecessary startup overhead.
+- Configure sufficient timeout values for multimodal requests.
+- Disable extended thinking where supported and appropriate.
+- Limit image resolution when appropriate for the task.
+- Avoid unnecessary concurrent inference requests.
+
+### Speech Recognition
+
+- Use Whisper `base` for lightweight desktop transcription.
+- Use voice activity detection to reduce unnecessary processing.
+- Adjust model size according to hardware capabilities.
+- Configure GPU acceleration where supported.
+
+### Cloud Inference
+
+- Monitor API usage and associated costs.
+- Configure appropriate request timeouts.
+- Handle provider-specific rate limits.
+- Validate provider responses before rendering.
+
+---
+
+## Security and Privacy
+
+OmniLens-AI follows a local-first approach to AI-assisted
+desktop workflows.
+
+- Local inference is available through Ollama.
+- Local speech recognition is available through Whisper.
+- API credentials are configured through environment variables.
+- Sensitive configuration files should remain outside Git history.
+- Cloud providers receive the content submitted for inference.
+- Local inference reduces the need to transmit inputs externally.
+
+### Protecting API Credentials
+
+Never commit API keys or environment files to a repository.
+
+Recommended `.gitignore` configuration:
+
+```gitignore
+# Environment variables
+.env
+.env.*
+.envOld
+.envBackup
+.envLocal
+!.env.example
+
+# Node.js dependencies
+node_modules/
+
+# Python environments
+.venv/
+.venv-whisper/
+__pycache__/
+
+# Local AI models
+.whisper-models/
+*.gguf
+
+# Build artifacts
+dist/
+build/
+out/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+```
+
+---
 
 ## Troubleshooting
 
-<details>
-<summary>Setup issues</summary>
+### Ollama Connection Failed
 
-- **setup.sh will not run.** Make sure you are in the project folder (`cd OpenCluely`) and that the script is executable (`chmod +x setup.sh`). On Windows, use Git Bash.
-- **Setup stops with exit code 130.** That means Ctrl+C was pressed. Run `./setup.sh` again.
-- **Node or npm not found.** Install Node.js 18 or newer from [nodejs.org](https://nodejs.org/), restart the terminal, and retry.
+Check whether the Ollama service is available.
 
-</details>
+```bash
+curl http://127.0.0.1:11434/api/tags
+```
 
-<details>
-<summary>App issues</summary>
+If necessary, start the service.
 
-- **Electron will not start or shows a blank window on Linux.** Try `npm run dev`, and make sure X11 or XWayland is available in headless setups.
-- **macOS screen capture does not work.** Grant Screen Recording permission under System Settings, Privacy and Security, then relaunch the app.
-- **Windows SmartScreen blocks the app.** Click More info, then Run anyway, or use `npm start` during development.
-- **Microphone or voice not working.** Voice is optional. For Azure, add valid keys to `.env`. For Whisper, install `openai-whisper`, `ffmpeg`, and `sox`, then set `SPEECH_PROVIDER=whisper`.
+```bash
+ollama serve
+```
 
-</details>
+### Model Not Found
 
-<details>
+Verify installed models.
 
-<summary> Limitations </summary>
+```bash
+ollama list
+```
 
-- **Screen-capture invisibility does not work on Linux.** The overlay stays hidden from screen shares and recordings only on **macOS** and **Windows**. This relies on Electron's `setContentProtection`, which maps to `NSWindowSharingNone` on macOS and `WDA_EXCLUDEFROMCAPTURE` on Windows. Electron provides **no equivalent on Linux** (neither X11 nor Wayland), so on Linux the call is a silent no-op and the overlay **will be visible** to anyone you screen-share with. This is a platform limitation, not a bug — there is no window flag on Linux that excludes a window from framebuffer capture. If you need capture-invisibility, run OpenCluely on macOS or Windows. As a partial workaround on Linux, share a single application window instead of your entire screen, or place the overlay on a monitor you are not sharing.
+Install the configured model if missing.
 
-</details>
+```bash
+ollama pull qwen3.5:4b
+```
 
+### Screenshot Analysis Not Working
 
+Verify that the selected model supports vision.
 
-## Privacy and ethics
+```bash
+ollama show qwen3.5:4b
+```
 
-OpenCluely collects no data and sends no telemetry. Processing happens locally, and your session stays on your device. Requests to the AI provider are encrypted in transit.
+Check the following:
 
-The app is built for learning and practice. You are responsible for following the rules of any interview you take and the policies of the companies involved.
+- Correct AI provider configuration
+- Correct Ollama model name
+- Screenshot capture permissions
+- Valid image encoding
+- Multimodal API request format
+- Screenshot data forwarding
+- Sufficient inference timeout
+- Application startup provider selection
 
-## License
+Vision support at the model level does not guarantee that
+the application's provider adapter correctly sends image inputs.
 
-Released under the MIT License. See [LICENSE](LICENSE) for details.
+### Slow AI Responses
+
+Increase the request timeout.
+
+```env
+LLM_TIMEOUT_MS=120000
+```
+
+Consider using a smaller model, reducing image resolution,
+or disabling extended reasoning where supported.
+
+### Microphone Not Working
+
+Verify the local Whisper configuration.
+
+```bash
+.venv-whisper/bin/whisper --help
+```
+
+On macOS, grant microphone access under:
+
+```text
+System Settings
+→ Privacy & Security
+→ Microphone
+```
+
+### Screenshot Permission on macOS
+
+Grant the required permissions under:
+
+```text
+System Settings
+→ Privacy & Security
+→ Screen & System Audio Recording
+```
+
+Restart the application after modifying permissions.
+
+### OpenAI API Credit Error
+
+If OpenAI returns:
+
+```text
+429: credit_balance_exhausted
+```
+
+Configure a funded OpenAI account or switch to local Ollama inference.
+
+### GitHub Push Protection
+
+If GitHub detects credentials in a commit, remove the sensitive
+information from the affected Git history and revoke the exposed
+credential before attempting another push.
+
+---
+
+## Project Status
+
+OmniLens-AI is under active development.
+
+### Existing Capabilities
+
+- Electron desktop application
+- AI chat interface
+- Configurable AI providers
+- Local Whisper speech recognition
+- Screenshot capture
+- Conversation context management
+- Markdown and syntax highlighting
+- Global keyboard shortcuts
+- Multi-monitor support
+- Settings management
+- Web landing page assets
+
+### Current Development
+
+- Ollama multimodal request validation
+- Local screenshot analysis reliability
+- Provider routing improvements
+- Model-specific configuration
+- Inference latency optimization
+- Cross-platform validation
+- Error handling and integration testing
+
+### Roadmap
+
+- [ ] Unified multimodal provider abstraction
+- [ ] Enhanced local vision inference
+- [ ] Image preprocessing pipeline
+- [ ] AI model performance benchmarking
+- [ ] Structured response generation
+- [ ] Intelligent context retrieval
+- [ ] Retrieval-Augmented Generation (RAG)
+- [ ] Model Context Protocol (MCP) integration
+- [ ] Local knowledge base
+- [ ] Conversation history export
+- [ ] Inference observability dashboard
+- [ ] Automated multimodal evaluation
+- [ ] Improved desktop accessibility
+- [ ] Cross-platform release automation
+
+---
+
+## Engineering Principles
+
+OmniLens-AI prioritizes:
+
+- Local-first AI architecture
+- Modular software design
+- Separation of concerns
+- Configurable LLM providers
+- Privacy-conscious data processing
+- Maintainable code
+- Reliable error handling
+- Reproducible development workflows
+- Performance-oriented inference
+- Responsible AI integration
+
+---
+
+## Responsible AI Usage
+
+OmniLens-AI is intended for legitimate productivity,
+education, accessibility, software development, research,
+and technical practice.
+
+Users are responsible for obtaining appropriate consent when
+processing conversations or screenshots and complying with
+applicable workplace, assessment, privacy, and organizational
+policies.
+
+AI-generated responses should be independently validated
+before use in production systems or consequential decisions.
+
+---
+
+## Contributing
+
+Contributions, bug reports, and feature suggestions are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+
+```bash
+git checkout -b feature/your-feature
+```
+
+3. Implement and test your changes.
+4. Commit your changes.
+
+```bash
+git commit -m "Add your feature"
+```
+
+5. Push the branch.
+
+```bash
+git push origin feature/your-feature
+```
+
+6. Open a pull request.
+
+---
 
 ## Acknowledgments
 
-- Google Gemini for the AI reasoning
-- Azure Speech and OpenAI Whisper for optional voice input
-- Electron for the cross platform desktop runtime
-- [Vysper by varun-singhh](https://github.com/varun-singhh/Vysper) for UI and structure inspiration
+OmniLens-AI is adapted from the original open-source
+OpenCluely project.
+
+- [OpenCluely by TechyCSR](https://github.com/TechyCSR/OpenCluely)
+  — original application foundation.
+- [Vysper](https://github.com/varun-singhh/Vysper)
+  — upstream UI and architecture inspiration.
+- [Ollama](https://ollama.com/)
+  — local LLM inference.
+- [Qwen](https://github.com/QwenLM)
+  — language and multimodal models.
+- [OpenAI Whisper](https://github.com/openai/whisper)
+  — speech recognition.
+- [Electron](https://www.electronjs.org/)
+  — cross-platform desktop runtime.
+- [Google Gemini](https://ai.google.dev/)
+  — cloud-based multimodal intelligence.
+- [OpenAI](https://platform.openai.com/)
+  — cloud-based language model integration.
+
+Original upstream contributions and copyright notices
+remain subject to their respective licenses.
+
+---
+
+## License
+
+OmniLens-AI is distributed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
+
+---
+
+## Developer
+
+**Sreytouch Lang**
+
+Software Engineer | Applied AI Engineer | Full-Stack Engineer
+
+- GitHub: https://github.com/sreytouch
+- Portfolio: https://sreytouch.github.io/
+- Repository: https://github.com/sreytouch/OmniLens-AI
+
+---
 
 <div align="center">
 
-Built by [TechyCSR](https://techycsr.dev). If OpenCluely helped you, consider giving it a star ⭐
+# OmniLens-AI
+
+**See. Listen. Understand. Respond.**
+
+Local-First Intelligence. Multimodal Understanding.
+Context-Aware Assistance.
+
+<p>
+  <a href="https://github.com/sreytouch/OmniLens-AI">
+    <img src="https://img.shields.io/badge/GitHub-OmniLens--AI-111827?style=for-the-badge&logo=github" alt="GitHub Repository" />
+  </a>
+</p>
+
+Developed and maintained by
+<a href="https://github.com/sreytouch">Sreytouch Lang</a>.
 
 </div>
