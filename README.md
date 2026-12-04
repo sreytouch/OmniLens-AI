@@ -55,6 +55,22 @@ desktop workflows.
 
 ---
 
+
+
+## Demo
+
+Experience OmniLens-AI's multimodal desktop interface,
+screenshot analysis, voice recognition, and contextual AI assistance.
+
+https://github.com/user-attachments/assets/896a7140-1e85-405d-bfbe-e05c9f3a816b
+
+> Original OpenCluely demonstration. An updated OmniLens-AI
+> demonstration will be added as development progresses.
+
+
+
+---
+
 ## Core Features
 
 ### Multimodal AI Intelligence
