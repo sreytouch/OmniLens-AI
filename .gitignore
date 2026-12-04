@@ -1,0 +1,42 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Python environments
+.venv/
+.venv-whisper/
+__pycache__/
+
+# Local AI models
+.whisper-models/
+*.gguf
+
+# Build artifacts
+dist/
+out/
+build/
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+cat >> .gitignore <<'EOF'
+
+# Environment files and credentials
+.env
+.env.*
+.envOld
+.envBackup
+.env.local
+!.env.example
+
+# Local environments and AI models
+.venv-whisper/
+.whisper-models/
+EOF
