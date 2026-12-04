@@ -64,7 +64,7 @@ screenshot analysis, voice recognition, and contextual AI assistance.
 
 https://github.com/user-attachments/assets/896a7140-1e85-405d-bfbe-e05c9f3a816b
 
-> Original OpenCluely demonstration. An updated OmniLens-AI
+> Original OmniLens-AI demonstration. An updated OmniLens-AI
 > demonstration will be added as development progresses.
 
 
